@@ -245,9 +245,10 @@ def main() -> None:
                         out / "all_models_ood_f1_macro.png")
 
     print("3/5 матриця помилок")
-    main_model = build("linear_svc", "combined").fit(X_tr, y_tr)
+    main_model = build("linear_svc", "char").fit(X_tr, y_tr)
     labels_sorted = sorted(set(labels))
-    plot_cm(y_te, main_model.predict(X_te), labels_sorted, "linear_svc, тест", out / "confusion_matrix.png")
+    plot_cm(y_te, main_model.predict(X_te), labels_sorted, "linear_svc (char), тест",
+            out / "confusion_matrix.png")
     if ood:
         plot_cm(ood[1], main_model.predict(ood[0]), labels_sorted, "linear_svc, ручний тест",
                 out / "confusion_matrix_ood.png")
